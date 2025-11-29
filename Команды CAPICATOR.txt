@@ -1,0 +1,103 @@
+npm init @capacitor/app инициализация стартового проекта
+npm install @capacitor/core @capacitor/cli @capacitor/android установка core,cli,android
+npx cap add android - Добавление платформы Android
+
+ npm run build  (смотреть в файле package.json команды)
+ npx cap sync android
+ npm start для вебпака ,стартует сервер (смотреть в файле package.json команды)
+ а потом уже команду       npx cap run android --livereload --external 
+npx cap run android - сборка апк и установка на телеф
+убить ADB сервер - adb kill-server
+запустить ADB сервер - adb start-server
+
+
+     ПЕРЕЙТИ НА Wi-Fi соединение с livereload:
+1.При подключённом кабеле вводим -   adb tcpip 5555
+2.Отключаем кабель от телефона и вводим -    adb connect 192.168.0.100:5555  (это op адрес телефона,он может меняться)
+3. Проверка подключённых устройств - adb devices.
+
+    СКАНИРОВАНИЕ QR КОДА И ЗАПУСК ПРИЛОЖЕНИЯ ВООБЩЕ БЕЗ ПОДКЛЮЧЕНИЯ К ПК(НУЖНО УЖЕ УСТАНОВЛЕННОЕ ПРИЛОЖЕНИЕ НА ТЕЛ.):
+1.В 1 ТЕРМИНАЛЕ ЗАПУСКАЕМ npm start а в другом запускаем файл сервера с qr кодом(npm run buildQr).
+2. Сканируем qr код и приложение само запускается.
+3.Такой подход позволяет запускать приложение без настройки 
+"server": { "url": "http://192.168.0.101:3000", "cleartext": true }, в файле Capacitor.config.js и приложение будет работать
+как без интернета и синхронизации с пк так и с ней(самый лучший вариант безпроводного соединения).
+
+Проверка IP вашего ПК,с помощью команды на ПК:  ipconfig   для Windows,он должен совпадать с IP адресом,указанном
+в файле Capacitor.config.json.
+
+Инициализация Capacitor в проекте
+ - 
+npx cap init (имя проекта в таком формате нужно писать - "EditorMain" "com.yourname.editormain")
+
+
+Просто Сборка APK файла,нужно из папки android запускать сборку: cd android
+gradlew а потом команду gradlew assembleDebug
+
+
+             Если устанавливаем плагины:
+Затем добавьте плагин файловой системы:
+ - 
+npm install @capacitor/filesystem
+После установки плагина, синхронизировать проект - npx cap sync android
+
+          ВНТМАНИЕ!!!!!!!!!!!!!!!!!!
+Синхронизация проекта с Capacitor:
+После внесения изменений в файлы ,нужно убедиться, 
+что все изменения отражены в проекте Capacitor.Для этого используется команда npx cap sync android(воодить после любых изменений и установок перед запуском на устройстве) 
+
+
+Если не собирается проект попробовать команды:
+длЯ ОЧИСТКИ ПАПКИП АННДРОИД/BUILD Перейдите в директорию android внутри вашего проекта Capacitor И ВЫПОЛНИТЬ КОМАНДУ
+
+:gradlew clean  
+npx cap copy android
+
+npx cap sync android
+Для живой перезагрузки,чтоб были видны изменения на телефоне сразу ,то нужно браузер синк включить из папки www проекта,
+потом Синхронизируйте проект с Capacitor: (npx cap sync android) и заустить npx cap run android
+и править потом именно оттуда фалы и тогда изменения будут сразу же видны и на телефоне,подключённом к пк
+
+npx cap run android --livereload --external          - запуск live-reload сервера(по шнуру или вай-фай)
+
+purgecss --css src/css/style.css --content "src/**/*.html" "src/**/*.js" --output dist/css/style.css команда вебпака
+удаление лишних стилей из css файла
+
+
+
+
+
+  ЗАПУСК Webpack НА ТЕЛЕФОНЕ:
+1.Сборка проекта в папку dist -  node node_modules/webpack/bin/webpack.js --mode development
+2. Запуск сервера - node node_modules/webpack-dev-server/bin/webpack-dev-server.js --mode development --hot --open
+
+
+ ЗАПУСК Gulp НА ТЕЛЕФОНЕ:
+1. Запуск самого Gulp для разработки -    node node_modules/gulp/bin/gulp.js
+2. Сборка проекта - node node_modules/gulp/bin/gulp.js --noSymlinks build
+
+
+
+
+
+   АДРЕС FTP ДЛЯ ДОСТУПА К ТЕЛЕФОНУ И ПЕРЕКИДЫВАНИЮ ФАЙЛОВ:
+   ftp://192.168.0.100:5912
+
+
+    ГЕНЕРАЦИЯ ИКОНОК В CAPACITOR:
+     npx capacitor-assets generate --android
+
+   СОЗДАТЬ ПАТЧ ДЛЯ ПРИМЕНЕНИЯ МОИХ ИСПРАВЛЕНИЙ В ФАЙЛАХ:
+           npx patch-package com-darryncampbell-cordova-plugin-intent
+
+
+    УСТАНОВКА 2 РАЗНЫХ ВЕРСИЙ ПРИЛОЖЕНИЯ НА ТЕЛ: 
+npx cap run android --flavor stable --livereload --external  -обычная версию(по умолчанию с настройкой для пк синхронизации)
+
+npx cap run android --flavor beta  --livereload --external -(доп версия)
+
+
+
+
+
+

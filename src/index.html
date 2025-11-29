@@ -1,0 +1,372 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Text Editor</title>
+   <!--  <link rel="manifest" href="./manifest.json" /> -->
+<!--     <link rel="stylesheet" href="css/font-awesome.min.css">
+    <link rel="stylesheet" href="css/style.css"> -->
+</head>
+<body>
+<!--    <div class="splashWindow" style=" position: fixed; inset:0;display: flex; justify-content: center;align-items: center;z-index:9999999;background: #002168; display: none;">
+     <div class="splashBLock" style=" background: #FFF;max-width: 300px;"><img src="img/splash.svg" alt="" style="display: block;width: 100%;height: 100%;"></div>
+     <i class="fa fa-spinner fa-pulse fa-3x fa-fw splashSpin" aria-hidden="true" style=" position: absolute;left: 0; right: 0;margin: 0 auto;color: #ccc;"></i>
+   </div> -->
+
+
+   <div class="spinnerContainer"><i class="fa fa-spinner fa-pulse" aria-hidden="true"></i></div>
+   <div class="cutContainer">
+     <div class="fileBLockManager">
+       <div data-file = 'copy'><p>Копировать</p></div>
+       <div data-file = 'del'><p>Удалить</p></div>
+       <div data-file = 'cut'><p>Вырезать</p></div>
+       <div class="moreContainer">
+         <div class="mainMenuBlock mainMenuBlockBottom">
+             <span></span>
+             <span></span>
+             <span></span>
+         </div>
+       </div>
+     </div>
+     <div class="cutBlockOtm">
+       <div class="otm">Отменить</div>
+       <div class="cutBlock">Вставить</div>
+     </div>
+     <div class="moreContainerBlock">
+       <button class="infoButton">Свойства</button>
+       <button class="compreddButton">Сжать</button>
+       <button class="shareButton">Поделиться</button>
+       <button class="compressButton">Сжать</button>
+     </div>
+   </div>
+   <div class="moreContainerInfo">
+    <div class="spinnerContainer1"><i class="fa fa-spinner fa-pulse" aria-hidden="true"></i></div>
+     <i class="fa fa-times moreInfoExit" aria-hidden="true"></i>
+     <p class="moreContainerName"></p>
+     <p class="moreContainerSize"></p>
+     <p class="changeLast"></p>
+     <p class="morePathFile"></p>
+   </div>
+   <div class="podtvDelBLock">
+     <p class="podtvDelTittle">Удалить элемент?</p>
+     <div class="podtvDelButtonBLock">
+       <button class="otmDel">Отменить</button>
+       <button class="podtvDel">Удалить</button>
+     </div>
+   </div>
+   <div class="menuSidabare">
+     <h class="internalMemory">INTERNAL MEMORY</h>
+     <div class="listDirectoriSidabareMenu"></div>
+   </div>
+    <div class="container">
+        <div class="selectFolderContainer"></div>
+        <div class="selectFolderBlock">
+          <input type="text" class="selectFolderIn" placeholder="Введите имя и расширение файла">
+          <button class="selectFolderBut">Подтвердить</button>
+          <i class="clozeDelectFolder fa fa-times" aria-hidden="true"></i>
+        </div>
+          <div class="menu">
+            <button class="back">&#10142;</button>
+                     <p class="tittle settingsTittle">Настройки</p>
+                     <div class="settings">
+                       <h2 class="settingsList">Выбрать тему</h2>
+                       <div class="settingsTems settingsBlock">                
+                             <p class="divTems" data-them ='cloud_editor_dark'>Cloud_editor_dark</p>
+                             <p class="divTems" data-them ='monokai'>Monokai</p>    
+                             <p class="divTems" data-them ='chrome'>Chrome</p>
+                             <p class="divTems" data-them ='terminal'>Terminal</p>
+                              <p class="divTems" data-them ='cobalt'>Cobalt</p>         
+                             <p class="divTems" data-them ='sqlserver'>Sqlserver</p>
+                             <p class="divTems" data-them ='tomorrow_night'>Tomorrow_night</p>
+                             <p class="divTems" data-them ='tomorrow_night_blue'>Tomorrow_night_blue</p>
+                             <p class="divTems" data-them ='vibrant_ink'>Vibrant_ink</p>                      
+                       </div>
+                       <div class="settingsSize settingsBlock">    
+                         <h2 class="settingsList">Размер шрифта редактора</h2>
+                         <input type="number" class="numberInput"  value="14" min="8" max="35">
+                       </div>
+<!--                        <div class="opacityMenu">
+                           <p>Прозрачность меню кода<span class="opacityValue">1</span></p>
+                           <div class="inOpBlock"><input class="rangeSlider" type="range" min="0.1" max="1" step="0.1" value="1"></div>
+                       </div>   -->                     
+                       <div class="changeTabs">
+                           <p>Изменить отступы<span class="changeTabsSpan">2</span></p>
+                           <div class="inOpBlock"><input class="rangeSliderTabs" type="range" min="1" max="20" step="1" value="2"></div>
+                       </div>
+                     </div>
+                     <p class="perekl"><span>Режим чтения</span><span class="pereclSpan readingMode"><b></b></span></p>
+                     <p class="perekl"><span>Контекстное меню</span><span class="pereclSpan contextMenuOff"><b></b></span></p>
+                     <p class="perekl"><span>Перенос строки</span><span class="pereclSpan wrapToggle"><b></b></span></p>
+                     <div class="preprocessors"><span class="preprosOpen">Препроцессоры</span>
+                      <div class="preprosContainer">
+                        <p class="perekl"><span>Less</span><span class="pereclSpan" data-prep ='less'><b></b></span></p>
+                        <p class="perekl"><span>Sass</span><span class="pereclSpan" data-prep ='sass'><b></b></span></p>
+                        <p class="perekl"><span>Scss</span><span class="pereclSpan" data-prep ='scss'><b></b></span></p>
+                        <p class="perekl"><span>PostCSS</span><span class="pereclSpan" data-prep ='postcss'><b></b></span></p>
+                        <p class="perekl"><span>Jade</span><span class="pereclSpan" data-prep ='pug'><b></b></span></p>
+                        <p class="perekl"><span>Autoprefixer</span><span class="pereclSpan autopreficsOffOn"><b></b></span></p>
+                      </div>
+                      <div class="preprosSelectFolder">
+                        <p>Выбрать папку</p>
+                        <button class="folderButton">...</button>
+                      </div>
+                    </div>
+                  <p class="help">Помощь<span>?</span></p>
+          </div>
+          <div class="pencilMenu">
+                <i class="clozePencilMenu fa fa-long-arrow-right" aria-hidden="true"></i>
+                <p class="copyButton grey">Копировать<i class="fa fa-clone" aria-hidden="true"></i></p>
+                <p class="cutButton grey">Вырезать<i class="fa fa-scissors" aria-hidden="true"></i></p>
+                <p class="pasteButton grey">Вставить<i class="fa fa-clipboard" aria-hidden="true"></i></p>
+                <p class="copyAllButton grey">Выделить всё <span><i class="fa fa-clone" aria-hidden="true"></i><i class="fa fa-clone" aria-hidden="true"></i></span></p>
+                <p class="delKode grey">Удалить<i class="fa fa-trash" aria-hidden="true"></i></p>
+                <p class="wrapCode grey">Обернуть код<i class="fa fa-code"></i></p>
+                <p class="conentButton grey">Закоментировать<i class="fa fa-commenting" aria-hidden="true"></i></p>
+                <p class="formatCode grey">Форматировать код<i class="fa fa-file-code-o" aria-hidden="true"></i></p>
+                <p class="selextNextTeg grey">Выделить до парного тега<i class="fa fa-angle-double-right"></i></p>
+                <p class="renameFile">Переименовать файл</p>
+                <p class="snipetOpen">Создать сниппет<i class="fa fa-plus"></i></p>
+                <p class="listSnippets">Список сниппетов<i class="fa fa-files-o"></i></p>
+                <p class="hintsOpen">Добавить подсказку<i class="fa fa-plus"></i></p>
+          </div> 
+          <div class="windowSms">
+            <p class="windowP"></p>
+          </div>
+            <div class="editor">
+                <div class="topBlock">
+                 <div class="buttonsContainer">
+                  <button class="openMenuSidabare"><i class="fa fa-bars" aria-hidden="true"></i></button>
+                  <button class="createFileButton"><i class="fa fa-plus" aria-hidden="true"></i></button>
+                  <button class="saveButton" ><i class="fa fa-floppy-o" aria-hidden="true"></i></button>
+                  <button class="openFileButton"><i class="fa fa-folder-open-o" aria-hidden="true"></i></button>
+                  <button class="prevStep"><i class="fa fa-undo" aria-hidden="true"></i></button>
+                  <button class="nextStep"><i class="fa fa-repeat" aria-hidden="true"></i></button>
+                  <button class="campileLess"><i class="fa fa-play" aria-hidden="true"></i></button>
+                  <button class="browserButton"><i class="fa fa-play" aria-hidden="true"></i></button>
+                  <button class="searchButton"><i class="fa fa-search" aria-hidden="true"></i></button>
+                  <button class="pencilButton"><i class="fa fa-pencil" aria-hidden="true"></i></button>
+                </div>
+                    <div class="tabs"></div>
+                    <div class="mainMenuBlock mainMenuBlockFirst">
+                        <span></span>
+                        <span></span>
+                        <span></span>
+                    </div>
+                </div>
+                <div class="listContainer">
+                    <div class="exit"></div>
+                 <!--    <button class="goBackButton">Назад</button> -->
+<!--                     <div class="listInput">
+                        <input type="text" class="fileName" placeholder="Введите имя файла">
+                        <button class="selectDirectoryButton">Создать файл в этой папке</button>
+                    </div> -->
+                    <div class="currentDirectory"></div>
+                    <ul class="fileList"></ul>
+                </div>
+            </div>
+         <div class="bottomMenu">
+            <div class="tabBlock">
+                <button class="tabButton">Tab</button>
+            </div>
+            <div class="signsBlock">
+                <button class="signs" data-signs='<'>&lt;</button>
+                <button class="signs" data-signs='</'>&lt;&sol;</button>
+                <button class="signs" data-signs='>'>&gt;</button>
+                <button class="signs">(</button>
+                <button class="signs">)</button>
+                <button class="signs">{</button>
+                <button class="signs">}</button>
+                <button class="signs mooviRight">[</button>
+                <button class="signs mooviLeft">]</button>
+                <button class="signs">=</button>
+                <button class="signs">;</button>
+                <button class="signs">:</button>
+                <button class="signs">,</button>
+                <button class="signs">.</button>
+                <button class="signs">'</button>
+                <button class="signs">"</button>
+                <button class="signs">+</button>
+                <button class="signs">-</button>
+                <button class="signs">*</button>
+                <button class="signs zakommit">/</button> 
+                <button class="signs sovp">\</button>
+                <button class="signs">/*</button> 
+                <button class="signs">*/</button>
+                <button class="signs">`</button>
+                <button class="signs">%</button>
+                <button class="signs">_</button>
+                <button class="signs">&</button>
+                <button class="signs">?</button>
+                <button class="signs">!</button>
+                <button class="signs">|</button>
+                <button class="signs">$</button> 
+                <button class="signs">^</button> 
+                <button class="signs">~</button>
+                <button class="signs">#</button>
+                <button class="signs">@</button>
+            </div>
+        </div>
+         <div class="dopButtons">
+            <div class="dopButtonsContainer">
+              <div class="dopButton_bottom">
+                  <button class="ctrl dopButtons_button">Ctrl</button>
+                  <button class="alt dopButtons_button">Alt</button>
+                  <button class="shift dopButtons_button">Shift</button>
+                  <button class="leftArrow"><i class="fa fa-arrow-left" aria-hidden="true"></i></button>
+                  <button class="rightArrow"><i class="fa fa-arrow-right" aria-hidden="true"></i></button>
+                  <button class="upArrow"><i class="fa fa-arrow-up" aria-hidden="true"></i></button>
+                  <button class="downArrow"><i class="fa fa-arrow-down" aria-hidden="true"></i></button>
+              </div>
+              <div class="toolsComtainer">
+                  <button class="toolsButton indentRight"><i class="fa fa-indent" aria-hidden="true"></i></button>
+                  <button class="toolsButton indentLeft"><i class="fa fa-outdent" aria-hidden="true"></i> </button>
+                  <button class="toolsButton stringUp"><i class="fa fa-hand-o-up" aria-hidden="true"></i></button>
+                  <button class="toolsButton stringDown"><i class="fa fa-hand-o-down" aria-hidden="true"></i></button>
+                  <button class="toolsButton commenting"><i class="fa fa-commenting" aria-hidden="true"></i></button>
+                  <button class="toolsButton cloneStringUp"><i class="fa fa-clone" aria-hidden="true"></i><i class="fa fa-long-arrow-up" aria-hidden="true"></i></button>
+                  <button class="toolsButton cloneStringDown"><i class="fa fa-clone" aria-hidden="true"></i><i class="fa fa-long-arrow-down" aria-hidden="true"></i></button>
+                  <button class="toolsButton collapseButton"><i class="fa fa-compress" aria-hidden="true"></i></button>
+                  <button class="toolsButton expandButton"><i class="fa fa-expand" aria-hidden="true"></i></button>
+                  <!-- <button class="toolsButton collapseExpan"><i class="fa fa-arrows-v"></i></button> -->
+                  <!-- <button class="toolsButton nextTeg"><i class="fa fa-exchange"></i></button> -->
+                  <button class="toolsButton nextTeg">Tag&#8594;</button>
+              </div>
+            </div>
+             <div class="mainMenuBlock mainMenuBlockTwo">
+                <span></span>
+                <span></span>
+                <span></span>
+               <div class="warnBlock"><p></p></div>
+            </div>                  
+        </div>
+        <div class="zaverBlock">
+            <input type="text" class="inputRazv" placeholder="Введите конструкцию Emmet">
+            <button class="zaver">Обернуть</button>
+            <i class="clozeZaver fa fa-times" aria-hidden="true"></i>
+            <span class="nevalidSpan">Невалидный ввод букв!</span>
+        </div>
+        <div class="st"><i class="fa fa-arrow-up" aria-hidden="true"></i></div>
+        <div class="customMenu">
+            <button class="customMenuCopy"><i class="fa fa-clone" aria-hidden="true"></i><span></span></button>
+            <button class="customMenuCut"><i class="fa fa-scissors" aria-hidden="true"></i><span></span></button>
+            <button class="customMenuPaste"><i class="fa fa-clipboard" aria-hidden="true"></i><span></span></button> 
+            <button class="customMenuCode"><i class="fa fa-code" aria-hidden="true"></i><span></span></button> 
+            <button class="customMenuSelectAll"><i class="fa fa-clone" aria-hidden="true"></i><i class="fa fa-clone" aria-hidden="true"></i><span></span></button>
+            <button class="customMenuDel"><i class="fa fa-trash" aria-hidden="true"></i><span></span></button> 
+        </div>
+        <div class="helpBlock">
+           <button class="clozeHelp"><i class="clozeZaver fa fa-times" aria-hidden="true"></i></button>
+           <h2 class="helpTittle">Сочетания клавишь в редакторе</h2>
+           <p><span>Ctrl + c</span> :Копировать код.</p>
+           <p><span>Ctrl + a</span> :Выделить весь код.</p>
+           <p><span>Ctrl + v</span> :Вставить код.</p>
+           <p><span>Ctrl + x</span> :Вырезать код.</p>
+           <p><span>Ctrl + d</span> :Удалить строку или выделенное</p>
+           <p><span>Shift + Alt + </span><i class="fa fa-arrow-up" aria-hidden="true"></i> :Дублирует строку вверх</p>
+           <p><span>Shift + Alt + </span><i class="fa fa-arrow-down" aria-hidden="true"></i> :Дублирует строку ввниз</p>
+           <p><span>Ctrl + Shift + d</span> :Дублирует строку вниз/в ту же строку</p>
+           <p><span>Ctrl + /</span> :Закоментировать/раскоментировать</p>
+           <p><span>Ctrl + [</span> :Подвинуть вправо</p>
+           <p><span>Ctrl + ]</span> :Подвинуть влево</p>
+           <p><span>Ctrl + \</span> :Выделяет до совпадающего символа, например, до закрывающей скобки(выделяет весь код до закрывающего тега)</p>
+           <p><span>Ctrl + u</span> :Перевести выделенный код или слово на котором курсор в верхний регистр</p>
+           <p><span>Ctrl + Shift + u</span> :Перевести выделенный код или слово на котором курсор в нижний регистр</p>
+           <p><span>Ctrl + Alt + </span><i class="fa fa-arrow-up" aria-hidden="true"></i> :Добавить курсор вверх</p>
+           <p><span>Ctrl + Alt + </span><i class="fa fa-arrow-down" aria-hidden="true"></i> :Добавить курсор вниз</p>
+           <p><span>Ctrl + Alt + k</span> :Выделить все похожие части кода</p>
+           <p><span>Ctrl + k</span> :Выделить следующее совпадение кода</p>
+           <p><span>Alt + </span><i class="fa fa-arrow-up" aria-hidden="true"></i> :Перемещает выделеную или,на которой курсор строку вверх</p>
+           <p><span>Alt + </span><i class="fa fa-arrow-down" aria-hidden="true"></i> :Перемещает выделеную или,на которой курсор строку вниз</p>
+           <p><span>Ctrl + Shift + m</span> :Показать закрывающий/выделить открывающий тег при клике на название тега</p>
+           <p><span>Ctrl + p</span> :Перейти к парному тегу/скобке</p>
+           <p><span>Ctrl + Shift + p</span> :Выделить код оттуда,где курсор до парного тега/скобки</p>
+           <p><span>Ctrl + Shift + L</span> :Выделить код до конца строки выделенное или где курсор</p>
+           <p><span>Ctrl + End</span> :Перейти в конец документа</p>
+           <p><span>Ctrl + Home</span> :Перейти в начало документа</p>
+           <p><span>Alt + 0</span> :Свернуть всё</p>
+           <p><span>Alt + Shift + 0</span> :Развернуть всё</p>
+        </div>
+        <div class="searchBlock">
+            <div class="searchInputBlock"><input type="text" class="searchInput" placeholder="Поиск"><i class="fa fa-times-circle deleteValue" aria-hidden="true"></i></div>
+            <button class="nextFind">Пред.</button>
+            <button class="allFind">Все</button>
+            <button class="search"><i class="fa fa-search" aria-hidden="true"></i></button>
+        </div>
+       <div class="windowError">
+           <p class="windowErrorP"></p>
+       </div>
+
+       <div class="createSnipetHints">
+         <div class="createSnipet">
+            <i class="clozeCreateSnipet fa fa-times" aria-hidden="true"></i>
+            <span><b>Имя</b><input class="nameSnipet" type="text" placeholder="Введите имя"></span>
+            <span><b>Текст</b><textarea class="contentSnipet" placeholder="Введите контекст(console.log($0))"></textarea></span> 
+            <span><b>Тип файла</b><input class="typeFileSnipet" type="text" placeholder="Введите расширение файла(html,css,javascript...)"></span>
+            <span><b>Триггер</b><input class="triggerSnipet" type="text" placeholder="Введите триггер"></span>
+            <div class="createSnipetBlock">
+              <button class="createSnipetButton">Создать</button>  
+           </div>
+         </div>
+            <div class="snipetList hide">
+              <i class="clozeListSnipet fa fa-times" aria-hidden="true"></i>
+               <h2 class="snipetTittleList">Список сниппетов</h2>
+               <div class="selectContainerTopСhoice">
+                  <div class="selectBlockFirstСhoice">
+                    <div class="choiceBlockFirst">
+                      <p>Сниппеты</p>
+                    </div>
+                    <div class="choiceBlock" data-choice = 'hints'>Подсказки</div>
+                  </div> 
+                </div>
+               <div class="selectContainer">
+                  <div class="selectContainerTop">
+                    <div class="selectBlockFirstContainer">
+                        <div class="selectBlockFirst"><p>Список сниппетов пуст</p></div>
+                        <i class="fa fa-trash removeSnippet" aria-hidden="true"></i>
+                    </div>
+                     <div class="selectBlockContainer"></div>
+                  </div>
+                   <div class="snipetListInfo">
+                       <input class="listSnipetName" type="text" placeholder="Имя" readOnly >
+                       <textarea class="listSnipetContent" placeholder="Контент"></textarea>
+                       <input type="text" class="listSnipetFile" placeholder="Тип файла">
+                       <input type="text" class="listSnipetTrigger" placeholder="Триггер">
+                       <button class="rewriteSnipetButton">Перезаписать</button> 
+                   </div>
+               </div>
+            </div>
+       </div>
+         <div class="campilLessTooltip"><p></p><i class="clozeTooltipCampil fa fa-times" aria-hidden="true"></i></div>
+        <div class="consoleBlock hide">
+          <div class="consoleBlockChild"></div>
+          <!-- <textarea id="consoleOutput" readonly></textarea> -->
+          <!-- <i class="fa fa-times" aria-hidden="true"></i> -->
+          <i class="clozeConsol fa fa-times" aria-hidden="true"></i>
+        </div>
+        <div class="containerForEditor"></div>
+  </div>
+<!--   <div class="iframe-block">
+    <div class="topBrowserBlock">
+           <button class="backBrowser"><i class="fa fa-long-arrow-left" aria-hidden="true"></i></button>
+           <div class="topBrowserRight">
+             <button class="reloadBrowser"><i class="fa fa-refresh" aria-hidden="true"></i></button>
+             <button class="consoleButton">Консоль</button>
+           </div>
+    </div>
+    <iframe id="previewFrame" sandbox="allow-scripts"></iframe>
+    <div class="consoleBlock">
+      <div class="consoleBlockChild"></div>
+      <textarea id="consoleOutput" readonly></textarea>
+        <i class="fa fa-times" aria-hidden="true"></i>
+      <i class="fa fa-eraser" aria-hidden="true"></i>
+    </div>
+  </div>  -->
+
+
+
+ <!-- <div id="editor" ></div> -->
+<!-- <script src="main.js"></script> -->
+<!-- <script src="js/pug-mini.js"></script> -->
+</body>
+</html>

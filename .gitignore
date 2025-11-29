@@ -1,0 +1,21 @@
+.idea/
+node_modules/
+.vscode/
+*.map
+.DS_Store
+.sourcemaps
+dist/
+
+
+npm-debug.log
+package-lock.json
+
+# Android/Capacitor
+android/
+resources/
+build/
+.gradle/
+Thumbs.db
+# Other temporary files
+*.log
+*.tmp
